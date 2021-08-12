@@ -28,7 +28,6 @@ This rests upon modeler's choice, but we observed `lp__` and `ess_tail` are most
  p31       1.01      369       NA
 
 ```
-Their tendency se
 
 ## Is SBC_hacking ok?
 def: changing arguments until SBC test is passed which could understate the false positive.
