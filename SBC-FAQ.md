@@ -1,8 +1,8 @@
 # SBC argument recommendations
 The number of datasets `N`, the number of posterior samples from each dataset `M` affect SBC test results. `M` is understood as the minimum targeted effective sample size for all parameters. Within SBC workflow, these choices are encoded with `n_datasets`, `iter_warmup`, `iter_sampling`, `thin_rank` arguments. 
 
-![](https://i.imgur.com/eUaXPve.png)
-Example of diagnostics affected by the argument, `thin_rank` (from 10 (default) to 40).
+![](https://i.imgur.com/GAjBZnW.png)
+Example of diagnostics affected by the argument, `thin_rank` (from 10 (default) to 40 to 50) shows the need for a more robust design regarding input arguments.
 
 ## Autocorrelation 
 It is recommended that the posterior sample not having autocorrelation which can be adjusted in two ways. First is online; doubling the ESS with online inspection of `ESS_tail`.  during sampling and double the    `compute_results` level via `thin_ranks` parameters.
