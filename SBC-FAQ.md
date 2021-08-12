@@ -13,7 +13,7 @@ def: changing arguments until SBC test is passed which could understate the fals
 ## Power, false positive, false discovery rate
 Ongoing discussion on the SBC test can be found in [this](https://discourse.mc-stan.org/t/sbcs-power-false-positive-and-false-discovery-rate/23404) post.
 
-## `ESS_bulk` vs `ESS_tail`
+## ESS_bulk vs ESS_tail
 It is ongoing research but for SBC, `ESS_tail` is more recommended. Refer to this [Rhat_ESS](https://github.com/avehtari/rhat_ess) for the comparison of the two.
 
 # Diagnostics
