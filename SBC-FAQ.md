@@ -7,14 +7,35 @@ Example of diagnostics affected by the argument, `thin_rank` (from 10 (default) 
 ## Autocorrelation 
 It is recommended that the posterior sample not having autocorrelation which can be adjusted in two ways. First is online; doubling the ESS with online inspection of `ESS_tail`.  during sampling and double the    `compute_results` level via `thin_ranks` parameters.
 
+## Which parameter and diagnostics to use?
+This rests upon modeler's choice, but we observed `lp__` and `ess_tail` are most conservative diagnostics in most cases. As illustrated, lp__ tends to be most robust, giving nonNA `ess`; higher `ess_bulk` does not necessarily mean higher `ess_tail`. Refer to this [Rhat_ESS](https://github.com/avehtari/rhat_ess) for the comparison of the two. 
+```
+> fit$[[1]]
+ variable  rhat ess_bulk ess_tail
+ lp__      1.01      224      219
+ rate[1]   1.04      129      243
+ rate[2]   1.04      118       NA
+ rate[3]   1.05      120       NA
+ p21       1.01      308      340
+ p31       1.01      342      253
+> fit$[[11]]
+ variable  rhat ess_bulk ess_tail
+ lp__      1.02      185      249
+ rate[1]   1.01      236       NA
+ rate[2]   1.01      229      226
+ rate[3]   1.01      210      200
+ p21       1.01      258      301
+ p31       1.01      369       NA
+
+```
+Their tendency se
+
 ## Is SBC_hacking ok?
 def: changing arguments until SBC test is passed which could understate the false positive.
 
 ## Power, false positive, false discovery rate
 Ongoing discussion on the SBC test can be found in [this](https://discourse.mc-stan.org/t/sbcs-power-false-positive-and-false-discovery-rate/23404) post.
 
-## ESS_bulk vs ESS_tail
-It is ongoing research but for SBC, `ESS_tail` is more recommended. Refer to this [Rhat_ESS](https://github.com/avehtari/rhat_ess) for the comparison of the two.
 
 # Diagnostics
 ## Rank smoothing
