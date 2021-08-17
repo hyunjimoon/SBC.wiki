@@ -41,8 +41,25 @@ Ongoing discussion on the SBC test can be found in [this](https://discourse.mc-s
 ranking samples with ties when dealing with discrete parameters: Eq. 1 and 2 from [this](https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1541-0420.2009.01191.x) paper give two ways to "smooth" the ranks.
 
 ## Interpreting numeric summary
-Among the distance measure for two discrete distributions, `pval`, `max_diff`, `Wasserstein`, `Cumulative Jensen-Shannon divergence` is supported.
+Numeric diagnostic which compares prior and posterior has three flavors: 
+1. point to set metric
+2. set to set metric
+3. rank to uniform
+### 1. point to set comparison
+- z and c score 
+A z-score to contraction plot is an example of point to set comparison (Betancourt, 2018). z-score and c are deﬁned as below and theta_tilde is a prior sample from the true model; z-score measures relative bias while c calculates posterior contraction for each prior sample.
+
+![](https://i.imgur.com/LRoMmN0.png)
+
+### 2. set to set comparison
+This extends the previous metric and measures the distance between the prior sample and posterior samples as a whole. `A` indicates that prior distribution goes through data simulation and back to posterior distribution via posterior simulation.
+
+![](https://i.imgur.com/ooHc8ZY.png)
+
+### 3. rank to uniform
+Distance metric between two discrete distributions D(`sum_m(posterior_mn < prior_n)`, `uniform`) is supported; such as `pval`, `max_diff`, `Wasserstein`, `Cumulative Jensen-Shannon divergence`.
 
 ## Interpreting graphic summary
 Bias and dispersion are two main calibration targets for a given joint distribution simulator. From the four-quadrant in SBC_diff plot, one breach (outside the interval) might indicate bias whereas two breaches in (1,3) or (2,4) might allude dispersion.
+
 
