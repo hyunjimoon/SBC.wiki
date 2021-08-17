@@ -52,7 +52,7 @@ A z-score to contraction plot is an example of point to set comparison (Betancou
 ![](https://i.imgur.com/LRoMmN0.png)
 
 ### 2. set to set comparison
-This extends the previous metric and measures the distance between the prior sample and posterior samples as a whole. `A` indicates that prior distribution goes through data simulation and back to posterior distribution via posterior simulation.
+This extends the previous metric and measures the distance between the prior sample and posterior samples as a whole. The figure below illustrates the difference between 1 and 2 where `A` in the right figure means that prior samples go through data simulation and posterior simulation. 
 
 ![](https://i.imgur.com/ooHc8ZY.png)
 
