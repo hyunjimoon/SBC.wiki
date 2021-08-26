@@ -38,7 +38,8 @@ Ongoing discussion on the SBC test can be found in [this](https://discourse.mc-s
 
 # Diagnostics
 ## Rank smoothing
-ranking samples with ties when dealing with discrete parameters: Eq. 1 and 2 from [this](https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1541-0420.2009.01191.x) paper give two ways to "smooth" the ranks.
+When dealing with discrete parameter values, the samples may include ties. Eq. 1 and 2 from [this](https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1541-0420.2009.01191.x) paper give two ways to "smooth" the ranked samples back to a discrete uniform distribution with `1 + ceiling(M / thin_rank)` possible ranks. Implemented in this package is the randomized rank smoothing defined in Eq. 1 of the article. In short, a prior sample `theta` is assigned a random rank chosen uniformly between `sum(posterior_theta < theta)` and `sum(posterior_theta <= theta)`, where `posterior_theta` is a sample from the posterior distribution of the parameter `theta` conditioned on the data generated based on the prior draw `theta`.
+
 
 ## Interpreting numeric summary
 Numeric diagnostic which compares prior and posterior has three flavors: 
