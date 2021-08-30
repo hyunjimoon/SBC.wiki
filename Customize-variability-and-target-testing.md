@@ -1,7 +1,7 @@
 ## Variability in SBC workflow
 In SBC, `parameter`, `predictor`, `hyperparameter` are three input variables that verify the performance of your proposed generator and inference engine via simulation [1]. Specific values are assumed for each variable based on which `outcome` variable and posterior sample values are simulated. With this assumed input and retrieved output values, SBC quantifies how much your generator+inference engine is self-consistent based on the fact that ranks are uniform if the distribution of input and output random variable are equal (proof from [Talts et al., 2018](https://arxiv.org/abs/1804.06788)). In this sense, `rvar<ndraws>[dim]` datatype whose definition is multidimensional, sample-based random variable representation, fits this simulation-based test goal. Different input variable values are tested but they are different faces of the same variable. In the SBC workflow figure below, `S` is the number of initial parameter values, `N` is the outcome variable dimension, and `M` is the number of final posterior samples.
 
-![](https://i.imgur.com/DKKymmb.png)
+![](https://i.imgur.com/GjP55u9.png)
 
 ## Using variability for targeted testing
 The focus of verification could be robustness w.r.t one or combinations of ranging parameters (e.g. how much one's wage affects life expectancy) or predictor (e.g. what the range and distribution of the wages are) or hyperparameter (e.g. prior parameter for group heterogeneity or observational error). By specifying greater variability to the target variable with `rvar`, you can customize your test. For example, the following verification test targets for `param` and `predictor`; both are given greater variability than `hyperparam` which is a constant.
@@ -99,7 +99,7 @@ Depending on how much the input variable is fixed across and within parallel sim
 ## Possible SBC extension
 Modelers can customize the amount of variability in each step; one extension is the last level of outcome variable generation. This is expressed as an added layer of `D` below. This extension is useful for designing approximation strategies by relieving the constraint where the number of simulated outcomes is not necessarily equal to that of input simulation.
 
-![](https://i.imgur.com/LEkwWRM.png)
+![](https://i.imgur.com/RIrDgm0.png)
 
 ---
 [1] Each stan program could be transformed into a factor and variable ([Berstein et. al., 2020](https://dl.acm.org/doi/10.1145/3412815.3416896)). `parameter`, `predictor`, `hyperparmeter` for which specific `rvar` are given are variables (oval in the figure) while the object of the verification test is factors (rectangle). Factor (your proposal)'s performance is quantified with simulation results given the specific `rvar` for each variable.
