@@ -89,10 +89,10 @@ Depending on how much the input variable is fixed across and within parallel sim
 
 ### Outcome types
 1. latent outcome 
-  - function of input variable
+  - function of input variables
   - `y_true`: `1 / (1 + exp(-w*x-b))`, rvar<200>[8] mean ± sd: [1] 0.55 ± 0.84...[100] 1.06 ± 0.65 
 
-2. outcome (`y`)
+2. outcome
   - `y`: `rfun(rnorm)(n = N, mean = y_true, sd = sigma)`: rvar<200>[8] mean ± sd: [1] 0.52 ± 0.36...[8] 0.48 ± 0.27 
 
 
