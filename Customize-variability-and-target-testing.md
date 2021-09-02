@@ -94,9 +94,26 @@ Depending on how much the input variable is fixed across and within parallel sim
 
 2. outcome
   - `y`: `rfun(rnorm)(n = N, mean = y_true, sd = sigma)`: rvar<200>[8] mean ± sd: [1] 0.52 ± 0.36...[8] 0.48 ± 0.27 
-
-One might ask what the difference between `N` (outcome variable dimension) and `D` (outcome simulation repetition) is. `N` determines the dimension of supplied data while `D` affects the number of parallel simulations.
-
+`loc`, `scale` vector act columwise
+```
+>   y <- rvar_rng(rnorm, n = N, mean = loc, sd = scale) #n = N jic
+> draws_of(y)
+        [,1]      [,2]      [,3]
+1   9.141878  8.075538 10.622291
+2  12.256540 14.454926  9.243738
+3   7.485816  6.869056  3.038485
+...
+9  13.422072 10.198783 11.414952
+10  8.946459  2.942293 10.206024
+> cbind(draws_of(loc),draws_of(scale))
+        [,1]      [,2]
+1   8.827531 1.0028804
+2   8.773037 1.0078621
+3  10.400346 0.9888083
+...
+9   3.508049 1.0006897
+10  9.996540 1.0032488
+```
 ## Possible SBC extension
 Modelers can customize the amount of variability in each step; one extension is the last level of outcome variable generation. This is expressed as an added layer of `D` below. This extension is useful for designing approximation strategies by relieving the constraint where the number of simulated outcomes is not necessarily equal to that of input simulation.
 
